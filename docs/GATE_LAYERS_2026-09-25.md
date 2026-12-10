@@ -134,3 +134,25 @@ How high a given hairpin rises, and when. Whether a corbel of 2.5 mm steps at 22
 shelf or a hook (PRAG asks at five tip gaps; KUKA at five end conditions, the terrace last on both).
 The fan, the bed temperature, the speed — S6 in the earlier plan — which is why every rung on those
 objects is printed twice, 180° apart.
+
+---
+
+## Addendum 2026-12-10 — what PRAG printed into the record
+
+PRAG was printed on both machines on the evening of 2026-09-25, about two hours after the table above
+was committed. Outcome records and ten photographs are in the two PRAG specimen folders.
+
+| specimen | printed | median reach as the gate measures the file | read from the photographs |
+|---|---|---|---|
+| PRAG_ENDER_X1 (pink) | 2026-09-25, sent 20:36 | **20.6 mm** | terrace complete round the circumference, teeth flat, no empty sector; stringing inside the drum |
+| PRAG_A2L_X1 (black) | 2026-09-25 | **20.4 mm** | two bodies, each with its terrace; one displaced and leaning; loose thread and one tangle on the plate |
+
+- **The figure.** The table above gives 20.7 mm for PRAG. The stored gate reports and a rerun give
+  20.6 mm (Ender) and 20.4 mm (A2L). 20.7 appears only in prose.
+- **What moved.** The band 17.6–20.6 mm now holds one clean printed object, with the terrace printed
+  **last**. The unevidenced band is 20.6–22.6 mm.
+- **What did not move.** The limit in `core/weft_gate_layers.js` stays 17.6 in this commit. Raising it
+  would let the gate pass a 20.6 mm terrace with material printed above it, and no print supports that.
+  A limit that carries the ORDER condition is future work.
+- **Limits of the evidence.** One geometry, one material, one print per machine, photographs without
+  scale, nothing measured on the object.
