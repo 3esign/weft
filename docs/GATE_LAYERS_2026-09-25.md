@@ -156,3 +156,47 @@ was committed. Outcome records and ten photographs are in the two PRAG specimen 
   A limit that carries the ORDER condition is future work.
 - **Limits of the evidence.** One geometry, one material, one print per machine, photographs without
   scale, nothing measured on the object.
+
+---
+
+## Addendum 2026-12-11 — what the "worst layer" column holds
+
+The S3 column of the calibration table is headed "median reach, worst layer". A rerun of this instrument
+(`gate-layers-2026-09-25-krak`, this repository at `341aa70`) over LIMIT16, OBRTAJ and RAZMAK, and the two
+stored KRAK reports, show that for three of the five printed rows the figure is not the worst layer of the
+file.
+
+| object | figure in the table | what the figure is | worst layer of the whole file, as the instrument reports it |
+|---|---|---|---|
+| LIMIT16_A2L_v1 | 3.0 | worst layer of the file | 3.0 (layer 40, 9 tips) |
+| OBRTAJ_ENDER_H7 | 17.6 | worst layer of the file | 17.6 (layer 164, 124 tips; 66 terrace layers, 6.2–17.6) |
+| RAZMAK_A2L_H4 | 30.7 | **first layer of terrace 1** (layer 301, 280 tips) | 301.6 (layer 306, **one tip**); not a physical reach, see below |
+| KRAK_A2L_X1 | 24.5 | **worst layer of terrace K1** (twelve layers, 22.6–24.5) | 38.3 (terrace K2) |
+| KRAK_ENDER3V4_X1 | 24.5 | **worst layer of terrace K1** (twelve layers, 22.7–24.5) | 38.3 (terrace K2) |
+
+- **KRAK.** The stored reports list the layers over the limit. Those of K2 run 18.0–38.3 mm on the A2L file
+  and 17.7–38.3 on the Ender file; those of K3 run 17.8–29.3 and 18.1–29.4. In each file 15 layers of K2
+  and K3 have a median between 17.6 and 22.6 mm. On the A2L everything above K1 had separated and was
+  printed on in that state (`outcomes.md`), so those layers carry no readable outcome; for the Ender the
+  record does not say how far the print got. "S3 separates the record with one statistic" therefore holds
+  for the terrace at which each object failed, not for every layer of every file.
+- **RAZMAK.** After the first layer of a comb laid wholly in air the instrument finds one or two tips per
+  layer: layers 302 and 303 give medians of 47.7 and 168.5 mm from two tips each, layers 304–311 give
+  301.4–301.6 mm from a single tip. 301.6 mm is longer than the object's longest chord (180 mm); it is an
+  artefact of how tips are found, not a reach. The comment beside the tip selection in
+  `core/weft_gate_layers.js` names this limit and says it is recorded in this document. It was not; it is
+  now. The print was stopped during terrace 1, so terraces 2 and 3 (medians 11.6–14.0 and 10.8 mm) carry no
+  outcome.
+- **What does not change.** The hold limit, 17.6 mm, is OBRTAJ's worst layer over the whole file. The fail
+  evidence still begins at 22.6 mm, the lowest layer of KRAK's K1. No code changes with this addendum.
+- **Seen in the same rerun and not resolved.** "OBRTAJ held a 37.6 mm tip" is the longest tip of its first
+  terrace; over the whole file the instrument reports tips up to 66.6 mm (third terrace), and whether those
+  are loops or the same single-run artefact was not checked. The table gives RAZMAK 280 runs / 20 977 mm of
+  free thread in its worst layer; the rerun gives 280 / 20 515 mm, and the cause of the difference is not
+  known. `FINDINGS_2026-09-23_terrace_measurement.md` measures from geometry, a different quantity, and
+  gives OBRTAJ's first terrace layer 18.1 mm; 17.6 is this instrument's figure over G-code.
+- **Files.** LIMIT16 was measured over `LIMIT16_A2L_v1_routeB.gcode` in this repository and over the G-code
+  inside the printed container, with the same result. The OBRTAJ and RAZMAK G-code is not in the
+  repository; each was rebuilt from the stored geometry with this commit's builder and, with one empty line
+  restored before `; WIPE_END`, its SHA-256 equals the one in the specimen's `manifest.json`. For neither
+  is the hash of the file executed on the printer recorded.
